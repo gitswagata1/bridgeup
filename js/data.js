@@ -190,6 +190,10 @@ const LEVELS = [
   }
 ];
 
+function scoreExam(answers) {
+  return answers.reduce((score, answer, i) => score + (answer === EXAM[i].answer ? 1 : 0), 0);
+}
+
 /* Map an exam score to a level. Returns the level plus a couple of
    convenience fields the views rely on. */
 function placementFor(score) {

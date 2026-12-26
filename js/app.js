@@ -2206,7 +2206,7 @@ document.addEventListener("click", (e) => {
     if (act === "next" && exam.i < EXAM.length - 1) exam.i++;
     if (act === "prev" && exam.i > 0) exam.i--;
     if (act === "finish") {
-      const score = exam.answers.reduce((s, a, i) => s + (a === EXAM[i].answer ? 1 : 0), 0);
+      const score = scoreExam(exam.answers);
       store.set({ score, answers: exam.answers });
       exam = null;
       render("result");
